@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="profile-container glass-card text-center mt-5">
+    {% if profile_user.avatar %}
+        <img src="{{ profile_user.avatar.url }}" alt="Avatar" class="avatar-large mb-3">
+    {% else %}
+        <div class="avatar-placeholder bg-gold mb-3">{{ profile_user.username|make_list|first|upper }}</div>
+    {% endif %}
+    
+    <h1 class="text-gold">{{ profile_user.username }} 
+        {% if profile_user.is_verified %}<span class="badge badge-accepted" style="font-size:0.4em; vertical-align:middle; margin-left:10px;">✓ Проверен</span>{% endif %}
+    </h1>
+    <p class="role-badge badge mb-2">{{ profile_user.get_role_display }}</p>
+    
+    <div class="mb-4" style="font-size: 1.1em;">
+        <span class="text-gold mr-3"> {{ profile_user.rating }} Рейтинг</span>
+        {% if profile_user.is_freelancer and profile_user.hourly_rate %}
+            <span class="text-gold mr-3"> {{ profile_user.hourly_rate }} ₸/час</span>
+        {% endif %}
+        {% if profile_user.portfolio_url %}
+            <a href="{{ profile_user.portfolio_url }}" target="_blank" class="text-gold" style="text-decoration:underline;">🔗 Портфолио</a>
+        {% endif %}
+    </div>
+    
+    <div class="profile-info text-left mt-4">
+        <h3 class="text-gold">О себе:</h3>
+        <p class="mb-4">{{ profile_user.bio|default:"Пользователь пока ничего не рассказал о себе." }}</p>
+        
+        <h3 class="text-gold mt-3">Навыки:</h3>
+        <p class="text-gold font-bold">{{ profile_user.skills|default:"Не указаны" }}</p>
+    </div>
+
+    {% if request.user == profile_user %}
+        <div class="mt-5">
+            <a href="{% url 'profile_edit' %}" class="btn btn-outline">Редактировать профиль</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

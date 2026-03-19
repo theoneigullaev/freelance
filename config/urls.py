@@ -1,0 +1,20 @@
+from django.contrib import admin
+from django.conf import settings
+from django.conf.urls.static import static
+from django.urls import path, include
+from apps.projects.views import ProjectListView
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("users/", include("apps.users.urls")),
+    path("projects/", include("apps.projects.urls")),
+    path("proposals/", include("apps.proposals.urls")),
+    path("", ProjectListView.as_view(), name="home"),
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    
+    import os
+    if os.path.exists(settings.STATICFILES_DIRS[0]):
+        urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])

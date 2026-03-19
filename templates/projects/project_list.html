@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Все проекты{% endblock %}
+
+{% block content %}
+<section class="hero glass-card text-center mt-4">
+    <h1 class="text-gold">Найдите лучшую работу или исполнителя</h1>
+    <p>Современная премиум-платформа фриланса.</p>
+    <div class="hero-actions mt-3">
+        {% if request.user.is_client %}
+            <a href="{% url 'project_create' %}" class="btn btn-gold btn-large">Разместить проект</a>
+        {% else %}
+            <a href="#projects" class="btn btn-outline btn-large">Найти проект</a>
+        {% endif %}
+    </div>
+</section>
+
+<section id="projects" class="project-section mt-5">
+    <h2 class="section-title text-gold mb-3">Доступные проекты</h2>
+    <div class="project-grid">
+        {% for project in projects %}
+            <div class="project-card glass-card">
+                {% if project.match_score %}<div class="badge badge-accepted mb-2" style="align-self: flex-start; background: rgba(16, 185, 129, 0.2); color: #10B981;">Рекомендуем для вас</div>{% endif %}
+                <h3 class="project-title">{{ project.title }}</h3>
+                <p class="text-gold mb-1" style="font-size:0.85em;">Категория: {{ project.category|default:"Не указана" }}</p>
+                <p class="project-budget text-gold">Бюджет: <span>{{ project.budget }} ₸</span></p>
+                <p class="project-desc">{{ project.description|truncatewords:20 }}</p>
+                <div class="project-meta mt-2 mb-3">
+                    <span class="owner">Заказчик: {{ project.owner.username }}</span>
+                    <span class="date pull-right">Дедлайн: {{ project.deadline|date:"d.m.Y"|default:"Нет" }}</span>
+                </div>
+                <div class="card-actions">
+                    <a href="{% url 'project_detail' project.pk %}" class="btn btn-gold w-100">Смотреть детали</a>
+                </div>
+            </div>
+        {% empty %}
+            <p class="empty-state glass-card p-4">Пока нет открытых проектов.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

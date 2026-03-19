@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-wrapper mt-5">
+    <div class="auth-card glass-card">
+        <h2 class="text-gold text-center">Создать профиль</h2>
+        <form method="post" class="auth-form mt-4">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-gold w-100 mt-3">Зарегистрироваться</button>
+        </form>
+        <p class="text-center mt-3">Уже есть аккаунт? <a href="{% url 'login' %}" class="text-gold">Войти</a></p>
+    </div>
+</div>
+{% endblock %}

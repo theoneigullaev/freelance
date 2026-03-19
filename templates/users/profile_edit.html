@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-wrapper mt-5 mb-5">
+    <div class="glass-card">
+        <h2 class="text-gold text-center mb-4">Редактирование профиля</h2>
+        <!-- Важно: enctype="multipart/form-data" необходимо для загрузки фото (avatar) -->
+        <form method="post" enctype="multipart/form-data" class="custom-form mt-4">
+            {% csrf_token %}
+            
+            <div class="profile-edit-grid">
+                {{ form.as_p }}
+            </div>
+            
+            <button type="submit" class="btn btn-gold btn-large w-100 mt-4">Сохранить изменения</button>
+            <a href="{% url 'profile' request.user.pk %}" class="btn btn-outline w-100 mt-2 text-center" style="display:block;">Отмена</a>
+        </form>
+    </div>
+</div>
+
+<style>
+/* Немного подправим чекбоксы для красивого отображения навыков */
+.custom-form ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.custom-form ul li {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 5px 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.custom-form ul li label {
+    margin: 0;
+    cursor: pointer;
+    color: var(--text-main);
+}
+</style>
+{% endblock %}
